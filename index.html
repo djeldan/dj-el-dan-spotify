@@ -583,7 +583,7 @@ function listMessage(msg) {
 }
 function rowButton(image, title, sub, onClick) {
   var b = document.createElement("button");
-  b.type = "button"; b.className = "row";
+  b.type = "button"; b.className = "focusable row";
   b.innerHTML = (image ? '<img src="' + esc(image) + '" alt="">' : '<span class="ph"></span>') +
     '<span><span class="rt">' + esc(title) + '</span>' +
     (sub ? '<div class="ra">' + esc(sub) + "</div>" : "") + "</span>";
@@ -788,6 +788,6 @@ document.addEventListener('pointerup',function(e){
  window.addEventListener('load',function(){setTimeout(focusFirst,300);});
 })();
 </script>
-<script>document.getElementById('topSearchForm').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('topSearchInput').value; openPicker('A'); showSearch(); document.getElementById('searchInput').value=q; document.getElementById('searchForm').dispatchEvent(new Event('submit',{cancelable:true}));});</script>
+<script>document.getElementById('topSearchForm').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('topSearchInput').value; openPicker('A'); setTab('search'); document.getElementById('searchInput').value=q; document.getElementById('searchForm').dispatchEvent(new Event('submit',{cancelable:true}));});</script>
 </body>
 </html>

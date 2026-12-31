@@ -215,6 +215,7 @@
     <p class="sub">PLAY su un deck ferma l'altro. Niente mixaggio: comanda Spotify.</p>
     <div id="status" class="status" role="status">Controllo il tuo Spotify…</div>
 
+    <form id="topSearchForm" class="searchrow"><input id="topSearchInput" type="search" placeholder="Cerca brano o artista…" autocomplete="off"><button class="focusable" type="submit">Cerca</button></form>
     <div class="decks">
       <section class="deck deck-a" aria-label="Deck A">
         <h2>DECK A</h2>
@@ -743,7 +744,7 @@ $("logout").addEventListener("click", function () {
   token = null; refreshToken = null; me = null;
   activeDeck = null; isPlaying = false;
   clearInterval(pollTimer);
-  showLogin();
+  showApp();
 });
 
 /* ---------------- partenza ---------------- */
@@ -787,5 +788,6 @@ document.addEventListener('pointerup',function(e){
  window.addEventListener('load',function(){setTimeout(focusFirst,300);});
 })();
 </script>
+<script>document.getElementById('topSearchForm').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('topSearchInput').value; openPicker('A'); showSearch(); document.getElementById('searchInput').value=q; document.getElementById('searchForm').dispatchEvent(new Event('submit',{cancelable:true}));});</script>
 </body>
 </html>

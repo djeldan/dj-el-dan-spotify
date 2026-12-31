@@ -759,5 +759,18 @@ $("logout").addEventListener("click", function () {
   }
 })();
 </script>
+<script>
+// Neural Band pinch support: glasses send Enter/Space or pointer events
+document.addEventListener('keydown',function(e){
+ if(e.key==='Enter'||e.key===' '||e.key==='Select'){
+  var el=document.activeElement;
+  if(el&&(el.tagName==='BUTTON'||el.tagName==='A'||el.getAttribute('role')==='button')){e.preventDefault();el.click();}
+ }
+});
+document.addEventListener('pointerup',function(e){
+ var t=e.target.closest('button,a,[role=button]');
+ if(t){t.focus();}
+},true);
+</script>
 </body>
 </html>

@@ -222,11 +222,11 @@
         <div class="track" id="trackA"><div class="empty">Nessun brano scelto</div></div>
         <div class="progress"><i id="progA"></i></div>
         <div class="controls">
-          <button class="ctl" id="prevA" aria-label="Brano precedente Deck A">⏮</button>
-          <button class="ctl play" id="playA">▶ PLAY</button>
-          <button class="ctl" id="nextA" aria-label="Brano successivo Deck A">⏭</button>
+          <button class="focusable ctl" id="prevA" aria-label="Brano precedente Deck A">⏮</button>
+          <button class="focusable ctl play" id="playA">▶ PLAY</button>
+          <button class="focusable ctl" id="nextA" aria-label="Brano successivo Deck A">⏭</button>
         </div>
-        <button class="choose" id="chooseA">Scegli brano A</button>
+        <button class="focusable choose" id="chooseA">Scegli brano A</button>
       </section>
 
       <section class="deck deck-b" aria-label="Deck B">
@@ -235,11 +235,11 @@
         <div class="track" id="trackB"><div class="empty">Nessun brano scelto</div></div>
         <div class="progress"><i id="progB"></i></div>
         <div class="controls">
-          <button class="ctl" id="prevB" aria-label="Brano precedente Deck B">⏮</button>
-          <button class="ctl play" id="playB">▶ PLAY</button>
-          <button class="ctl" id="nextB" aria-label="Brano successivo Deck B">⏭</button>
+          <button class="focusable ctl" id="prevB" aria-label="Brano precedente Deck B">⏮</button>
+          <button class="focusable ctl play" id="playB">▶ PLAY</button>
+          <button class="focusable ctl" id="nextB" aria-label="Brano successivo Deck B">⏭</button>
         </div>
-        <button class="choose" id="chooseB">Scegli brano B</button>
+        <button class="focusable choose" id="chooseB">Scegli brano B</button>
       </section>
     </div>
 
@@ -250,20 +250,20 @@
     </div>
     <div class="devices" id="devices" aria-label="Dispositivi Spotify"></div>
     <p class="account"><span id="account"></span>
-      <button id="logout" type="button">Scollega</button></p>
+      <button class="focusable" id="logout" type="button">Scollega</button></p>
   </main>
 
   <!-- PICKER -->
   <section id="picker" hidden>
-    <button class="back" id="pickerBack" type="button">← Torna ai deck</button>
+    <button class="focusable back" id="pickerBack" type="button">← Torna ai deck</button>
     <h2 id="pickerTitle">Scegli brano</h2>
     <div class="tabs" role="tablist">
-      <button id="tabPlaylists" role="tab" aria-selected="true" type="button">Le mie playlist</button>
-      <button id="tabSearch" role="tab" aria-selected="false" type="button">Cerca</button>
+      <button class="focusable" id="tabPlaylists" role="tab" aria-selected="true" type="button">Le mie playlist</button>
+      <button class="focusable" id="tabSearch" role="tab" aria-selected="false" type="button">Cerca</button>
     </div>
     <form class="searchrow" id="searchForm" hidden>
       <input id="searchInput" type="search" placeholder="Titolo o artista…" autocomplete="off">
-      <button type="submit">Cerca</button>
+      <button class="focusable" type="submit">Cerca</button>
     </form>
     <div class="list" id="pickerList"></div>
   </section>
@@ -771,6 +771,21 @@ document.addEventListener('pointerup',function(e){
  var t=e.target.closest('button,a,[role=button]');
  if(t){t.focus();}
 },true);
+</script>
+<script>
+// D-pad navigation for Ray-Ban Display: arrows move focus, Enter (pinch) clicks
+(function(){
+ function items(){return Array.from(document.querySelectorAll('.focusable')).filter(function(el){return el.offsetParent!==null && !el.disabled;});}
+ function focusFirst(){var it=items(); if(it.length) it[0].focus();}
+ document.addEventListener('keydown',function(e){
+  var it=items(); if(!it.length) return;
+  var i=it.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault(); it[(i+1)%it.length].focus();}
+  else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault(); it[(i-1+it.length)%it.length].focus();}
+  else if(e.key==='Enter'){e.preventDefault(); var el=document.activeElement; if(el&&el.classList.contains('focusable')) el.click(); else focusFirst();}
+ });
+ window.addEventListener('load',function(){setTimeout(focusFirst,300);});
+})();
 </script>
 </body>
 </html>

@@ -593,7 +593,7 @@ function rowButton(image, title, sub, onClick) {
 function showPlaylists() {
   setTab("playlists");
   listMessage("Carico le tue playlist…");
-  api("/me/playlists?limit=50").then(function (data) {
+  api("/me/playlists?limit=20").then(function (data) {
     var items = (data && data.items) || [];
     var box = $("pickerList"); box.innerHTML = "";
     if (!items.length) { listMessage("Nessuna playlist trovata sul tuo Spotify. Usa Cerca."); return; }
@@ -608,7 +608,7 @@ function showPlaylists() {
 }
 function showPlaylistTracks(pl) {
   listMessage("Carico i brani di " + pl.name + "…");
-  api("/playlists/" + encodeURIComponent(pl.id) + "/tracks?limit=100").then(function (data) {
+  api("/playlists/" + encodeURIComponent(pl.id) + "/tracks?limit=50").then(function (data) {
     var items = ((data && data.items) || [])
       .map(function (it) { return it && it.track; })
       .filter(function (t) { return t && t.uri && t.type === "track"; });
@@ -627,7 +627,7 @@ function showPlaylistTracks(pl) {
 }
 function doSearch(q) {
   listMessage("Cerco “" + q + "”…");
-  api("/search?type=track&limit=20&q=" + encodeURIComponent(q)).then(function (data) {
+  api("/search?type=track&limit=10&q=" + encodeURIComponent(q)).then(function (data) {
     var items = (data && data.tracks && data.tracks.items) || [];
     var box = $("pickerList"); box.innerHTML = "";
     if (!items.length) { listMessage("Nessun brano trovato per “" + q + "”."); return; }
